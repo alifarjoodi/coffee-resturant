@@ -1,0 +1,58 @@
+{
+  "contractVersion": 1,
+  "key": "coffee-resturant",
+  "name": "Coffee Restaurant",
+  "nameFa": "کافه رستوران",
+  "siteTypes": ["store", "business", "portfolio"],
+  "locales": ["fa", "en"],
+  "proxiesApi": true,
+  "capabilities": {
+    "commerce": true,
+    "content": true,
+    "search": true
+  },
+  "deployment": {
+    "strategy": "coolify_build"
+  },
+  "build": {
+    "buildPack": "dockerfile",
+    "baseDirectory": "/",
+    "dockerfileLocation": "Dockerfile",
+    "installCommand": null,
+    "buildCommand": null,
+    "startCommand": null,
+    "publishDirectory": null,
+    "port": 3000,
+    "healthCheckPath": "/api/health",
+    "isStatic": false
+  },
+  "env": [
+    {
+      "key": "ESHOBE_RECEIPT_SECRET",
+      "source": "tenant",
+      "required": false,
+      "secret": true,
+      "labelFa": "کلید امضای رسید سفارش",
+      "help": "فقط سمت سرور. باید دقیقاً همان PAYLOAD_SECRET خود CMS باشد تا لینک رسید تأیید شود. این کلید با ESHOBE_REVALIDATE_SECRET یکی نیست. بدون آن سفارش ثبت می‌شود ولی جزئیات خصوصی رسید نمایش داده نمی‌شود."
+    }
+  ],
+  "settings": {
+    "menuTitle": {
+      "type": "text",
+      "default": "منوی کافه",
+      "labelFa": "عنوان منو",
+      "labelEn": "Menu heading",
+      "group": "general"
+    }
+  },
+  "contentSlots": [
+    {
+      "key": "home",
+      "type": "page",
+      "required": false,
+      "labelFa": "صفحه اصلی",
+      "labelEn": "Home page",
+      "help": "صفحهٔ منتشرشده‌ای که به home متصل می‌شود. بلوک productGrid در حالت cafe منوی POS را می‌سازد؛ اگر این بلوک نباشد قالب خودش منو را نمایش می‌دهد."
+    }
+  ]
+}
