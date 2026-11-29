@@ -1,0 +1,16 @@
+{
+  "name": "coffee-resturant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Eshobe CMS theme for a coffee restaurant — POS-managed café menu, cart and receipts",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --watch --env-file-if-exists=.env server.js",
+    "test": "node --test tests/*.test.mjs",
+    "verify:cms": "node --env-file-if-exists=.env scripts/verify-cms.mjs"
+  }
+}
